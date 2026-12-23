@@ -35,6 +35,18 @@ export type CurveId = keyof typeof CURVES
 export const FEES = [1, 2] as const
 export type FeePct = (typeof FEES)[number]
 
+// One shape for price history, whether our server or the visitor's browser fetched it.
+export const CHART_TF: Record<string, string> = { '5m': 'minute?aggregate=5', '1h': 'hour?aggregate=1', '1d': 'day?aggregate=1' }
+export type Bar = { time: number; open: number; high: number; low: number; close: number }
+export const chartUrl = (pool: string, mint: string, tf: string) =>
+  `https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/${CHART_TF[tf]}&limit=300&currency=usd&token=${mint}`
+export function toBars(j: unknown): Bar[] {
+  const list = (j as { data?: { attributes?: { ohlcv_list?: number[][] } } } | null)?.data?.attributes?.ohlcv_list ?? []
+  const seen = new Set<number>()
+  return list.filter((b) => b.length >= 5 && !seen.has(b[0]) && seen.add(b[0])).sort((a, b) => a[0] - b[0])
+    .map(([time, open, high, low, close]) => ({ time, open, high, low, close }))
+}
+
 export type Price = { price: number | null; change: number | null }
 export type Prices = Record<QuoteId, Price>
 export type Row = {

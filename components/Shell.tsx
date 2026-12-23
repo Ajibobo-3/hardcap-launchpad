@@ -23,7 +23,8 @@ function Frame({ children }: { children: React.ReactNode }) {
   const { wallets, select, publicKey, connected, connecting, disconnect } = useWallet()
   const [here, setHere] = useState('')
   const [mounted, setMounted] = useState(false) // wallet state only exists in the browser
-  useEffect(() => setMounted(true), [])
+  useEffect(() => { setMounted(true); setPhone(matchMedia('(pointer: coarse)').matches) }, [])
+  const [phone, setPhone] = useState(false)
   const path = usePathname()
   const open = () => { setHere(location.href); dlg.current?.showModal() }
   useEffect(() => { if (connected) dlg.current?.close() }, [connected])
@@ -53,8 +54,12 @@ function Frame({ children }: { children: React.ReactNode }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={w.adapter.icon} alt="" width={28} height={28} />{w.adapter.name}
             </button>
-          )) : <>
-            <p>No Solana wallet was found in this browser. On a phone, open Hardcap inside your wallet’s browser:</p>
+          )) : !phone ? <>
+            <p>No Solana wallet was found in this browser. Install one, then reload this page.</p>
+            <a className="wallet" href="https://phantom.com/download" target="_blank" rel="noopener noreferrer">Get Phantom</a>
+            <a className="wallet" href="https://solflare.com/download" target="_blank" rel="noopener noreferrer">Get Solflare</a>
+          </> : <>
+            <p>No Solana wallet was found in this browser. Open Hardcap inside your wallet’s browser:</p>
             <a className="wallet" href={`https://phantom.app/ul/browse/${encodeURIComponent(here)}?ref=${encodeURIComponent(here)}`}>Open in Phantom</a>
             <a className="wallet" href={`https://solflare.com/ul/v1/browse/${encodeURIComponent(here)}?ref=${encodeURIComponent(here)}`}>Open in Solflare</a>
           </>}

@@ -1,0 +1,45 @@
+{
+  "name": "hardcap-launchpad",
+  "version": "1.0.0",
+  "description": "Launch Solana tokens paired with ZEC or WBTC",
+  "private": true,
+  "scripts": {
+    "test": "SOLANA_RPC_URL=http://127.0.0.1:8899 tsx tests/e2e.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@meteora-ag/dynamic-bonding-curve-sdk": "^2.0.1",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/wallet-adapter-base": "^0.9.28",
+    "@solana/wallet-adapter-react": "^0.15.40",
+    "@solana/web3.js": "^1.99.0",
+    "bn.js": "^5.2.5",
+    "bs58": "^6.0.0",
+    "lightweight-charts": "^5.4.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "litesvm": "^0.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "rpc-websockets": {
+      "uuid": "^11.1.0"
+    }
+  }
+}

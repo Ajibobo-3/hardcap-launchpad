@@ -17,7 +17,7 @@ export const QUOTES = {
   },
   WBTC: {
     id: 'WBTC', name: 'Bitcoin', mint: '3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh', decimals: 8, via: 'Wormhole',
-    curves: { light: { start: 0.05, end: 0.5 }, standard: { start: 0.1, end: 1 }, heavy: { start: 0.3, end: 3 } },
+    curves: { light: { start: 0.075, end: 0.75 }, standard: { start: 0.15, end: 1.5 }, heavy: { start: 0.45, end: 4.5 } },
     quick: ['0.0001', '0.0005', '0.001', '0.005'],
   },
 } as const

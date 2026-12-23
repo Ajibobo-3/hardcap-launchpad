@@ -85,7 +85,11 @@ async function marketRows(): Promise<Row[]> {
     if (!all.has(r.mint) || (r.liqUsd ?? 0) > (all.get(r.mint)!.liqUsd ?? 0)) all.set(r.mint, r)
   const found = [...all.values()], stats = await dexStats(found.map((r) => r.mint))
   // A large cap on almost no liquidity is a broken or spoofed price, not a market.
-  return found.map((r) => withStats(r, stats.get(r.mint))).filter((r) => !((r.mcapUsd ?? 0) > 1e6 && (r.liqUsd ?? 0) < (r.mcapUsd ?? 0) / 1000))
+  // So is a huge cap that nobody trades, however much liquidity its own token pretends to be worth.
+  return found.map((r) => withStats(r, stats.get(r.mint))).filter((r) => {
+    const cap = r.mcapUsd ?? 0
+    return cap <= 1e6 || ((r.liqUsd ?? 0) >= cap / 1000 && (r.vol24 ?? 0) >= cap / 1e5)
+  })
 }
 
 function withStats(r: Row, d?: Any): Row {
